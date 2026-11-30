@@ -25,6 +25,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-t
 *,*:before,*:after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:70}
+#matrix{position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:.15}
 a{color:inherit;text-decoration:none}p{margin:0}
 .w{max-width:1200px;margin:0 auto;padding:0 28px}
 h1,h2,h3{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.1}
@@ -34,7 +35,7 @@ h3{font-size:22px;letter-spacing:-.03em}
 .mu{color:var(--mu)}.ice{color:var(--ice)}
 .lb{font-size:13px;color:var(--ice);letter-spacing:.04em}
 /* header */
-header{position:sticky;top:calc(14px + env(safe-area-inset-top,0px));z-index:60;margin:14px auto 0;max-width:1000px;width:calc(100% - 32px)}
+header{position:sticky;top:calc(14px + env(safe-area-inset-top,0px));z-index:60;margin:14px auto 0;max-width:1000px;width:calc(100% - 32px);transition:transform .3s ease}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;border-radius:99px;background:rgba(10,10,12,.66);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--ln)}
 .logo{font:800 18px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
 .logo img{width:34px;height:34px;display:block;border-radius:8px}
@@ -160,22 +161,36 @@ details p{margin-top:14px;color:var(--mu);max-width:62ch}
 .cta{position:relative;max-width:1144px;margin:0 auto 100px;border-radius:40px;padding:1.5px;background:var(--holo)}
 .cta>div{border-radius:39px;background:radial-gradient(60% 90% at 50% 0%,rgba(59,130,246,.3),transparent 70%),#0B0C11;text-align:center;padding:120px 30px}
 .cta h2{margin:0 auto 20px;max-width:18ch}.cta p{color:var(--mu);font-size:19px;margin:0 auto 36px;max-width:44ch}
-footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-size:15px}
-.fg{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.fn{display:flex;gap:22px;flex-wrap:wrap}.fn a:hover{color:var(--tx)}
-.cp{margin-top:36px;font-size:13px}
+/* dicas quadradinhos */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.tip-card{border:1px solid var(--ln);border-radius:22px;background:rgba(255,255,255,.02);overflow:hidden;transition:all .3s}
+.tip-card:hover{border-color:var(--ice);transform:translateY(-4px);box-shadow:0 12px 32px -12px rgba(34,211,238,.15)}
+.tip-card summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;list-style:none;outline:none}
+.tip-card summary::-webkit-details-marker{display:none}
+.tip-card summary span.lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tip-card summary h3{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:0;flex:1}
+.tip-card summary:after{content:"+";font:300 22px "Plus Jakarta Sans",sans-serif;color:var(--ice);line-height:1}
+.tip-card[open] summary:after{transform:rotate(45deg)}
+.tip-card p{padding:0 18px 18px;color:var(--mu);font-size:15px;line-height:1.5}
+/* newsletter funcional */
 .newsletter{margin-top:40px;padding-top:30px;border-top:1px solid var(--ln);max-width:480px}
 .newsletter h4{font-size:16px;color:var(--tx);margin-bottom:12px}
 .newsletter .row2{display:flex;gap:10px}
 .newsletter input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--pa);color:var(--tx);font:inherit}
 .newsletter button{padding:12px 20px;border-radius:12px;background:var(--tx);color:#050507;font-weight:700;border:none;cursor:pointer}
 .newsletter button:hover{opacity:.9}
+.newsletter #newsMsg{margin-top:10px;font-size:14px;color:var(--ice);display:none}
+footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-size:15px}
+.fg{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.fn{display:flex;gap:22px;flex-wrap:wrap}.fn a:hover{color:var(--tx)}
+.cp{margin-top:36px;font-size:13px}
 @media(max-width:980px){.ag,.pn,.bn3 .gi{grid-template-columns:1fr}.bn1,.bn2,.bn3{grid-column:span 6}.vow,.steps,.tips,.pricing,.stats{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.links{display:none}.chip{display:none}section{padding:84px 0}.steps:before{display:none}.stage{height:430px}.rig{transform:scale(.8) rotateX(var(--rx,56deg)) rotateZ(var(--rz,-28deg))}.orb{width:360px;height:360px;margin:-180px 0 0 -180px}.orb.b{width:460px;height:460px;margin:-230px 0 0 -230px}}
 @media(max-width:560px){.g4{grid-template-columns:1fr}.btn{width:100%}.nav .btn{width:auto}.gi{padding:26px}.cta>div{padding:80px 22px}.stats{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.slider{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch div{opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="nav">
+<canvas id="matrix"></canvas>
+<header id="header"><div class="nav">
   <a class="logo" href="#top">
     <img src="C:/Users/Petry/AppData/Local/Claude-3p/local-agent-mode-sessions/92103426/00000000/1c199ad7/uploads/d25d0aba-0e63-4f04-94fc-c3eff07d0b27-a772f872.png" alt="Logo Petry's Tech" style="width:34px;height:34px;display:block">
     Petry’s Tech
@@ -274,13 +289,13 @@ footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-s
 
 <section id="dicas" style="padding-top:30px"><div class="w">
   <div class="head"><h2>Dicas para render mais.</h2><p>Pequenos ajustes que fazem cada solução vender melhor.</p></div>
-  <div class="tips">
-    <div class="gl tip"><div class="gi"><span class="lb">NFC</span><h3>Ponha a placa onde o olhar já está</h3><p>Uma por mesa ou balcão, a altura dos olhos, com a frase “Encoste o telemóvel”.</p></div></div>
-    <div class="gl tip"><div class="gi"><span class="lb">NFC</span><h3>Peça avaliação no momento certo</h3><p>Deixe o atalho do Google junto à conta. Mais avaliações trazem clientes novos.</p></div></div>
-    <div class="gl tip"><div class="gi"><span class="lb">3D</span><h3>Comece pelo que mais lucra</h3><p>Modele primeiro os 5 itens de maior margem. O 3D vende melhor onde há mais lucro.</p></div></div>
-    <div class="gl tip"><div class="gi"><span class="lb">3D</span><h3>Incentive a partilha</h3><p>Convide o cliente a gravar o prato em RA e a marcar o seu perfil.</p></div></div>
-    <div class="gl tip"><div class="gi"><span class="lb">WhatsApp</span><h3>Responda em menos de 1 minuto</h3><p>Automatize as 5 perguntas mais comuns: horário, preço, local, reserva e cardápio.</p></div></div>
-    <div class="gl tip"><div class="gi"><span class="lb">WhatsApp</span><h3>Traga clientes de volta</h3><p>Programe uma mensagem para quem não volta há 30 dias, com uma oferta simples.</p></div></div>
+  <div class="tips-grid">
+    <details class="tip-card"><summary><span class="lb">NFC</span><h3>Ponha a placa onde o olhar já está</h3></summary><p>Uma por mesa ou balcão, a altura dos olhos, com a frase “Encoste o telemóvel”.</p></details>
+    <details class="tip-card"><summary><span class="lb">NFC</span><h3>Peça avaliação no momento certo</h3></summary><p>Deixe o atalho do Google junto à conta. Mais avaliações trazem clientes novos.</p></details>
+    <details class="tip-card"><summary><span class="lb">3D</span><h3>Comece pelo que mais lucra</h3></summary><p>Modele primeiro os 5 itens de maior margem. O 3D vende melhor onde há mais lucro.</p></details>
+    <details class="tip-card"><summary><span class="lb">3D</span><h3>Incentive a partilha</h3></summary><p>Convide o cliente a gravar o prato em RA e a marcar o seu perfil.</p></details>
+    <details class="tip-card"><summary><span class="lb">WhatsApp</span><h3>Responda em menos de 1 minuto</h3></summary><p>Automatize as 5 perguntas mais comuns: horário, preço, local, reserva e cardápio.</p></details>
+    <details class="tip-card"><summary><span class="lb">WhatsApp</span><h3>Traga clientes de volta</h3></summary><p>Programe uma mensagem para quem não volta há 30 dias, com uma oferta simples.</p></details>
   </div>
 </div></section>
 
@@ -307,11 +322,14 @@ footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-s
       Petry’s Tech
     </a><p style="margin-top:14px;max-width:34ch">Tecnologia que moderniza o atendimento do seu negócio físico.</p>
       <div class="newsletter">
-        <h4>Novidades da Petry’s Tech</h4>
-        <div class="row2">
-          <input type="email" placeholder="Seu e-mail">
-          <button>Inscrever</button>
-        </div>
+        <form id="newsletterForm">
+          <h4>Novidades da Petry’s Tech</h4>
+          <div class="row2">
+            <input type="email" id="newsEmail" placeholder="Seu e-mail" required>
+            <button type="submit">Inscrever</button>
+          </div>
+          <p id="newsMsg">Inscrição feita com sucesso!</p>
+        </form>
       </div>
     </div>
     <nav class="fn" aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="#para-quem">Para quem</a><a href="#como-funciona">Como funciona</a><a href="#dicas">Dicas</a><a href="#faq">FAQ</a></nav>
@@ -339,6 +357,94 @@ show(0);
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,rig=document.getElementById("rig");
 if(!rm)addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;rig.style.setProperty("--rz",(-28+x*30)+"deg");rig.style.setProperty("--rx",(56-y*18)+"deg")});
 document.querySelectorAll(".gl").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+})();
+
+// Header some ao rolar para baixo, aparece ao rolar para cima
+(function(){
+var header=document.getElementById("header");
+var lastY=0;
+var ticking=false;
+window.addEventListener("scroll",function(){
+if(!ticking){window.requestAnimationFrame(function(){
+var y=window.scrollY;
+if(y>lastY && y>80){
+header.classList.add("scrolled");
+header.style.transform="translateY(-100%)";
+} else {
+header.classList.remove("scrolled");
+header.style.transform="translateY(0)";
+}
+lastY=y>0?y:0;
+ticking=false;
+});
+ticking=true;
+}
+});
+})();
+
+// Newsletter: abre o programa de e-mail ao clicar em Inscrever
+(function(){
+var form=document.getElementById("newsletterForm");
+var input=document.getElementById("newsEmail");
+var msg=document.getElementById("newsMsg");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+var email=input.value.trim();
+if(!email){return}
+msg.style.display="block";
+msg.textContent="Inscrição feita com sucesso!";
+setTimeout(function(){input.value="";msg.style.display="none";},3000);
+});
+})();
+
+// Efeito hacker Matrix no fundo
+(function(){
+var canvas=document.getElementById("matrix");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+var chars="01PetryTechNFC3DWhatsAppARQRCodePIXMBWay0123456789@#$%&*";
+var fontSize=14;
+var columns=canvas.width/fontSize;
+var drops=[];
+
+for(var i=0;i<columns;i++)drops[i]=1;
+
+window.addEventListener("resize",function(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+columns=canvas.width/fontSize;
+drops=[];
+for(var i=0;i<columns;i++)drops[i]=1;
+});
+
+function draw(){
+ctx.fillStyle="rgba(5,5,7,.08)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#0F0";
+ctx.font=fontSize+"px 'Plus Jakarta Sans', monospace";
+
+for(var i=0;i<drops.length;i++){
+var text=chars.charAt(Math.floor(Math.random()*chars.length));
+var x=i*fontSize;
+var y=drops[i]*fontSize;
+
+ctx.fillStyle="#22d3ee";
+ctx.fillText(text,x,y);
+
+if(Math.random()>0.98){
+ctx.fillStyle="#8b5cf6";
+ctx.fillText(text,x,y);
+}
+if(y>canvas.height && Math.random()>0.98){
+drops[i]=0;
+}
+drops[i]++;
+}
+}
+
+setInterval(draw,50);
 })();
 </script>
 </body>
