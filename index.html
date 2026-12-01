@@ -207,10 +207,11 @@ details p{margin-top:14px;color:var(--mu);max-width:60ch;text-align:center;margi
 .newsletter button{padding:12px 20px;border-radius:12px;background:var(--tx);color:#050507;font-weight:700;border:none;cursor:pointer}
 .newsletter button:hover{opacity:.9}
 .newsletter #newsMsg{margin-top:10px;font-size:14px;color:var(--ice);display:none;text-align:center}
-footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-size:15px;text-align:center}
-.fg{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;text-align:center}
+footer{border-top:1px solid var(--ln);padding:60px 0 70px;color:var(--mu);font-size:15px;text-align:center}
+.fg{display:flex;flex-direction:column;align-items:center;gap:34px;text-align:center}
+.footer-col{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:420px}
 .fn{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}.fn a:hover{color:var(--tx)}
-.cp{margin-top:36px;font-size:13px;text-align:center}
+.cp{margin-top:30px;font-size:13px;text-align:center}
 
 @media(max-width:980px){.ag,.pn,.bn3 .gi{grid-template-columns:1fr}.bn1,.bn2,.bn3{grid-column:span 6}.vow,.steps,.stats{grid-template-columns:1fr}.links{display:none}.chip{display:none}section{padding:80px 0}.stage{height:440px}.rig{transform:scale(.8) rotateX(var(--rx,56deg)) rotateZ(var(--rz,-28deg))}}
 @media(max-width:560px){.btn{width:100%}.nav .btn{width:auto}.gi{padding:26px}.cta>div{padding:80px 22px}.stats{grid-template-columns:1fr 1fr}.tips-grid{grid-template-columns:1fr}}
@@ -249,8 +250,6 @@ footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-s
     <div class="chip c3"><span>WhatsApp</span><b>Pedido confirmado</b></div>
   </div>
 </div></section>
-
-<div class="strip reveal"><span>Restaurantes</span><span>Cafés</span><span>Clínicas</span><span>Lojas</span><span>Beleza</span><span>Hotéis</span><span>Academias</span></div>
 
 <section class="reveal"><div class="w">
   <div class="ag">
@@ -348,13 +347,13 @@ footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mu);font-s
 </div></div>
 </main>
 <footer><div class="w">
-  <div class="fg" style="justify-content:center;text-align:center">
-    <div style="text-align:center">
+  <div class="fg">
+    <div class="footer-col">
       <a class="logo" href="#top">
-        <img src="assets/logo-petry.png" alt="Logo Petry's Tech" style="width:34px;height:34px;display:block;margin:0 auto">
+        <img src="assets/logo-petry.png" alt="Logo Petry's Tech" style="width:34px;height:34px;display:block">
         Petry’s Tech
       </a>
-      <p style="margin-top:14px;max-width:34ch;margin:14px auto 0">Tecnologia que moderniza o atendimento do seu negócio físico.</p>
+      <p style="max-width:34ch">Tecnologia que moderniza o atendimento do seu negócio físico.</p>
       <div class="newsletter">
         <form id="newsletterForm">
           <h4>Novidades da Petry’s Tech</h4>
