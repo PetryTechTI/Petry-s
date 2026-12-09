@@ -187,17 +187,14 @@ details p{margin-top:14px;color:var(--mu);max-width:60ch;text-align:center;margi
 .cta h2{margin:0 auto 20px;max-width:24ch;text-align:center}
 .cta p{color:var(--mu);font-size:19px;margin:0 auto 36px;max-width:44ch;text-align:center}
 
-/* dicas quadradinhos — cada card abre sozinho */
+/* dicas quadradinhos — conteúdo sempre visível, sem abrir/fechar */
 .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px;text-align:center}
-.tip-card{border:1px solid var(--ln);border-radius:22px;background:rgba(255,255,255,.02);overflow:hidden;transition:all .3s;text-align:center;cursor:pointer}
+.tip-card{border:1px solid var(--ln);border-radius:22px;background:rgba(255,255,255,.02);overflow:hidden;transition:all .3s;text-align:center}
 .tip-card:hover{border-color:var(--ice);transform:translateY(-4px);box-shadow:0 12px 32px -12px rgba(34,211,238,.15)}
 .tip-header{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 18px;text-align:center;width:100%}
 .tip-header span.lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .tip-header h3{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:0;text-align:center}
-.tip-toggle{font:300 22px "Plus Jakarta Sans",sans-serif;color:var(--ice);line-height:1;transition:transform .25s}
-.tip-card.open .tip-toggle{transform:rotate(45deg)}
-.tip-content{padding:0 18px 18px;color:var(--mu);font-size:15px;line-height:1.5;text-align:center;display:none}
-.tip-card.open .tip-content{display:block}
+.tip-content{padding:0 18px 18px;color:var(--mu);font-size:15px;line-height:1.5;text-align:center}
 
 /* newsletter funcional */
 .newsletter{margin-top:40px;padding-top:30px;border-top:1px solid var(--ln);max-width:480px;margin-left:auto;margin-right:auto;text-align:center}
@@ -322,50 +319,44 @@ footer{border-top:1px solid var(--ln);padding:60px 0 70px;color:var(--mu);font-s
   <div class="head"><h2>Dicas para render mais.</h2><p>Pequenos ajustes que fazem cada solução vender melhor.</p></div>
   <div class="tips-grid">
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">NFC</span>
         <h3>Ponha a placa onde o olhar já está</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Uma por mesa ou balcão, a altura dos olhos, com a frase “Encoste o telemóvel”.</p></div>
     </div>
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">NFC</span>
         <h3>Peça avaliação no momento certo</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Deixe o atalho do Google junto à conta. Mais avaliações trazem clientes novos.</p></div>
     </div>
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">3D</span>
         <h3>Comece pelo que mais lucra</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Modele primeiro os 5 itens de maior margem. O 3D vende melhor onde há mais lucro.</p></div>
     </div>
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">3D</span>
         <h3>Incentive a partilha</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Convide o cliente a gravar o prato em RA e a marcar o seu perfil.</p></div>
     </div>
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">WhatsApp</span>
         <h3>Responda em menos de 1 minuto</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Automatize as 5 perguntas mais comuns: horário, preço, local, reserva e cardápio.</p></div>
     </div>
     <div class="tip-card stagger-item">
-      <div class="tip-header" role="button" tabindex="0">
+      <div class="tip-header">
         <span class="lb">WhatsApp</span>
         <h3>Traga clientes de volta</h3>
-        <span class="tip-toggle">+</span>
       </div>
       <div class="tip-content"><p>Programe uma mensagem para quem não volta há 30 dias, com uma oferta simples.</p></div>
     </div>
@@ -413,6 +404,7 @@ footer{border-top:1px solid var(--ln);padding:60px 0 70px;color:var(--mu);font-s
   <p class="cp">© 2026 Petry’s Tech. Todos os direitos reservados.</p>
 </div></footer>
 <script>
+/* Tab setores */
 (function(){
 var D=[
 {n:"Restaurantes e cafés",t:"Cardápio que dá fome",p:"Mostre os pratos em 3D na mesa, receba pedidos sem esperar o garçom e peça avaliações no Google.",l:["Cardápio 3D em RA","Pedido e pagamento por NFC","Reservas no WhatsApp"]},
@@ -457,7 +449,7 @@ ticking=true;
 });
 })();
 
-/* Newsletter: abre o programa de e-mail ao clicar em Inscrever */
+/* Newsletter */
 (function(){
 var form=document.getElementById("newsletterForm");
 var input=document.getElementById("newsEmail");
@@ -472,7 +464,7 @@ setTimeout(function(){input.value="";msg.style.display="none";},3000);
 });
 })();
 
-/* Efeito hacker Matrix no fundo */
+/* Matrix */
 (function(){
 var canvas=document.getElementById("matrix");
 var ctx=canvas.getContext("2d");
@@ -522,7 +514,7 @@ drops[i]++;
 setInterval(draw,50);
 })();
 
-/* Scroll reveal para as seções e cards */
+/* Scroll reveal */
 (function(){
 var observer=new IntersectionObserver(function(entries){
 entries.forEach(function(entry){
@@ -534,14 +526,6 @@ observer.unobserve(entry.target);
 },{threshold:.12});
 document.querySelectorAll(".reveal,.stagger-item").forEach(function(el){observer.observe(el);});
 })();
-
-/* Cada card de dicas abre e fecha individualmente, sem afetar os vizinhos */
-document.querySelectorAll(".tip-card").forEach(function(card){
-var header=card.querySelector(".tip-header");
-header.addEventListener("click",function(){
-card.classList.toggle("open");
-});
-});
 </script>
 </body>
 </html>
