@@ -917,6 +917,79 @@
 }
 </style>
 
+
+<style id="section-heading-breathing-room">
+/* Mais hierarquia e espaço entre títulos e conteúdo destas secções */
+#como-funciona, #beneficios {
+  padding-top: 104px !important;
+  padding-bottom: 104px !important;
+}
+#como-funciona > .w > .head,
+#beneficios > .w > .head {
+  margin: 0 auto 54px !important;
+  padding: 0 16px;
+}
+#como-funciona .head h2,
+#beneficios .head h2 {
+  line-height: 1.18;
+  text-wrap: balance;
+}
+@media (max-width: 640px) {
+  #como-funciona, #beneficios {
+    padding-top: 88px !important;
+    padding-bottom: 82px !important;
+  }
+  #como-funciona > .w > .head,
+  #beneficios > .w > .head {
+    margin-bottom: 42px !important;
+    padding: 0 18px;
+  }
+  #como-funciona .head h2,
+  #beneficios .head h2 {
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.22;
+  }
+  #beneficios .w > div:last-child {
+    row-gap: 30px !important;
+  }
+}
+
+
+/* EXPERIENCIA INTERATIVA + PORTFOLIO */
+.experience-section,.portfolio-section,.compare-section,.metrics-section{padding:clamp(64px,8vw,112px) 0;}
+.section-intro{max-width:680px;margin:0 auto 38px;text-align:center;color:var(--mu);font-size:16px;line-height:1.75}
+.demo-shell{max-width:920px;margin:0 auto;border:1px solid var(--ln);border-radius:24px;background:linear-gradient(145deg,rgba(20,23,36,.94),rgba(8,10,18,.96));padding:clamp(18px,4vw,34px);box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.demo-switch{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.demo-switch button{border:1px solid var(--ln);background:rgba(255,255,255,.035);color:var(--tx);border-radius:999px;padding:11px 17px;font:600 13px inherit;cursor:pointer;transition:.25s}
+.demo-switch button.active,.demo-switch button:hover{border-color:var(--ice);background:rgba(34,211,238,.1);box-shadow:0 0 24px rgba(34,211,238,.1)}
+.demo-view{display:none;min-height:220px;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;text-align:center}
+.demo-view.active{display:flex;animation:demoIn .35s ease both}
+@keyframes demoIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.demo-chat{width:min(100%,360px);padding:18px;border-radius:20px;background:#101b1b;border:1px solid rgba(52,211,153,.22);text-align:left}
+.demo-chat .bubble{padding:11px 14px;border-radius:14px;margin:9px 0;max-width:88%;font-size:14px;line-height:1.5;background:#1d3030}.demo-chat .bubble.reply{margin-left:auto;background:#075e48}
+.demo-action{border:0;border-radius:999px;background:linear-gradient(100deg,#22d3ee,#6366f1);color:#061018;padding:12px 19px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}.demo-action:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(34,211,238,.2)}
+.demo-phone{width:190px;height:220px;border:1px solid rgba(34,211,238,.38);border-radius:25px;padding:17px;background:linear-gradient(160deg,#141b2a,#090c14);display:grid;place-items:center;box-shadow:inset 0 0 28px rgba(34,211,238,.06)}
+.nfc-mark{width:82px;height:82px;border-radius:22px;border:1px solid var(--ice);display:grid;place-items:center;color:var(--ice);font-size:34px;box-shadow:0 0 28px rgba(34,211,238,.16)}
+.demo-result{max-width:330px;color:var(--mu);font-size:14px;line-height:1.7}.demo-result strong{color:var(--tx);display:block;font-size:19px;margin-bottom:7px}
+.demo-dish{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a2730 0 34%,#b87942 35% 43%,#201a20 44% 60%,#0b0d14 61%);border:8px solid #252733;box-shadow:0 18px 45px #0008;transition:transform .5s}
+.demo-dish.is-turned{transform:rotateY(180deg) rotateZ(12deg) scale(1.05)}
+.demo-dish span{font-size:58px;filter:drop-shadow(0 8px 8px #0008)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.portfolio-card{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.025);min-width:0}
+.portfolio-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(99,102,241,.22),transparent 58%),#0c0f19}
+.portfolio-art:after{content:"EXEMPLO ILUSTRATIVO";position:absolute;bottom:12px;left:14px;font-size:9px;letter-spacing:.14em;color:#aab1c5}
+.nfc-card-art{width:145px;height:92px;border-radius:15px;border:1px solid #6b67ff;background:linear-gradient(135deg,#15162c,#28204c);display:grid;place-items:center;color:#fff;box-shadow:0 15px 40px #0008;transform:rotate(-8deg)}
+.nfc-card-art b{font-size:29px;color:#8b7bff}.menu-art{width:130px;padding:12px;border:1px solid #ffffff35;border-radius:13px;background:#171b28;box-shadow:0 14px 35px #0008}.menu-art .dish-mini{height:68px;border-radius:9px;background:radial-gradient(circle,#d78b54 0 25%,#4c2827 27% 38%,#10131c 40%);margin-bottom:9px}.menu-art i{display:block;height:5px;border-radius:5px;background:#ffffff35;margin:6px 0}.chat-art{width:150px;padding:12px;border-radius:16px;background:#10251f;border:1px solid #2b795d}.chat-art i{display:block;height:22px;width:78%;border-radius:10px;background:#1d4638;margin:8px 0}.chat-art i:nth-child(2){margin-left:auto;background:#087653}
+.portfolio-copy{padding:18px}.portfolio-copy h3{margin:0 0 7px;font-size:17px}.portfolio-copy p{margin:0;color:var(--mu);font-size:13px;line-height:1.6}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}.compare-card{border:1px solid var(--ln);border-radius:20px;padding:24px;background:rgba(255,255,255,.025)}.compare-card.after{border-color:rgba(99,102,241,.55);background:linear-gradient(145deg,rgba(99,102,241,.11),rgba(34,211,238,.04))}.compare-card h3{margin:0 0 14px}.compare-card ul{padding-left:19px;margin:0;color:var(--mu);line-height:1.9}.compare-card.after li::marker{color:var(--ice)}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:0 auto}.metric-card{border:1px solid var(--ln);border-radius:17px;padding:20px;text-align:center;background:rgba(255,255,255,.025)}.metric-card strong{display:block;color:var(--ice);font-size:17px;margin-bottom:7px}.metric-card span{color:var(--mu);font-size:13px;line-height:1.55}.metrics-note{text-align:center;color:var(--mu);font-size:12px;max-width:720px;margin:20px auto 0;line-height:1.7}
+.floating-wa{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20c875;color:#04150d;text-decoration:none;font-size:26px;box-shadow:0 8px 30px rgba(32,200,117,.28);border:1px solid #ffffff30;transition:transform .2s,box-shadow .2s}.floating-wa:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 34px rgba(32,200,117,.4)}.floating-wa span{position:absolute;right:68px;white-space:nowrap;background:#111522;border:1px solid var(--ln);border-radius:9px;padding:8px 11px;font-size:12px;opacity:0;transform:translateX(5px);transition:.2s;pointer-events:none}.floating-wa:hover span{opacity:1;transform:translateX(0)}
+@media(max-width:700px){.portfolio-grid{grid-template-columns:1fr;gap:14px}.portfolio-art{height:160px}.compare-grid{grid-template-columns:1fr;gap:13px}.metrics-grid{grid-template-columns:1fr;gap:10px}.metric-card{padding:16px}.demo-shell{padding:16px}.demo-view{gap:16px}.floating-wa{right:15px;bottom:15px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.demo-view.active{animation:none}.demo-action,.demo-dish,.floating-wa{transition:none}}
+
+</style>
 </head>
 <body class="intro-lock">
 <div id="pt-intro" role="status" aria-label="A carregar Petry’s Tech">
@@ -1167,6 +1240,79 @@
       </div>
     </section>
   </div>
+
+
+
+  <!-- DEMONSTRAÇÃO INTERATIVA -->
+  <section class="experience-section reveal" id="experimente">
+    <div class="w">
+      <div class="head"><h2>Experimente as soluções.</h2></div>
+      <p class="section-intro">Veja de forma simples como cada ferramenta pode funcionar no dia a dia de um negócio. Esta é uma demonstração ilustrativa.</p>
+      <div class="demo-shell">
+        <div class="demo-switch" role="tablist" aria-label="Demonstrações">
+          <button class="active" type="button" data-demo="demo-wa" aria-selected="true">WhatsApp</button>
+          <button type="button" data-demo="demo-nfc" aria-selected="false">Placa NFC</button>
+          <button type="button" data-demo="demo-3d" aria-selected="false">Cardápio 3D</button>
+        </div>
+        <div class="demo-view active" id="demo-wa" role="tabpanel">
+          <div class="demo-chat" aria-label="Exemplo de conversa automatizada">
+            <div class="bubble">Olá! Gostaria de reservar uma mesa para hoje.</div>
+            <div class="bubble reply" id="demo-wa-reply">Olá! Claro 😊 Para quantas pessoas?</div>
+            <div class="bubble" id="demo-wa-customer">Para duas pessoas, às 20h.</div>
+            <div class="bubble reply" id="demo-wa-confirm" hidden>Perfeito! Pedido recebido. A equipa confirma a disponibilidade.</div>
+          </div>
+          <div class="demo-result"><strong>Atendimento organizado, mesmo fora do horário.</strong><p>Exemplo de fluxo automático para recolher os dados do pedido e encaminhar a solicitação.</p><button class="demo-action" type="button" id="demo-wa-btn">Simular resposta</button></div>
+        </div>
+        <div class="demo-view" id="demo-nfc" role="tabpanel">
+          <div class="demo-phone"><div class="nfc-mark">⌁</div><small>ENCOSTE O TELEMÓVEL</small></div>
+          <div class="demo-result"><strong id="demo-nfc-title">Uma aproximação, um acesso.</strong><p id="demo-nfc-text">A placa pode abrir o menu, o Wi-Fi ou o perfil de avaliações do Google, conforme a configuração.</p><button class="demo-action" type="button" id="demo-nfc-btn">Simular leitura NFC</button></div>
+        </div>
+        <div class="demo-view" id="demo-3d" role="tabpanel">
+          <div class="demo-dish" id="demo-dish"><span>🍽️</span></div>
+          <div class="demo-result"><strong>O prato ganha destaque no ecrã.</strong><p>Exemplo visual de um prato apresentado no cardápio digital. A experiência 3D/Realidade Aumentada depende do modelo e do dispositivo.</p><button class="demo-action" type="button" id="demo-3d-btn">Interagir com o prato</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DE EXEMPLOS -->
+  <section class="portfolio-section reveal" id="exemplos">
+    <div class="w">
+      <div class="head"><h2>Soluções pensadas para o seu negócio.</h2></div>
+      <p class="section-intro">Algumas formas de apresentar e aplicar as ferramentas Petry’s Tech. As imagens abaixo são conceitos ilustrativos, não fotografias de projetos entregues.</p>
+      <div class="portfolio-grid">
+        <article class="portfolio-card"><div class="portfolio-art"><div class="nfc-card-art"><b>P</b><span>TOQUE AQUI</span></div></div><div class="portfolio-copy"><h3>Placas NFC personalizadas</h3><p>Uma peça com a identidade do estabelecimento, pronta para direcionar o cliente ao destino escolhido.</p></div></article>
+        <article class="portfolio-card"><div class="portfolio-art"><div class="menu-art"><div class="dish-mini"></div><i></i><i style="width:65%"></i></div></div><div class="portfolio-copy"><h3>Cardápio digital 3D</h3><p>Produtos apresentados de forma visual e organizada, com possibilidade de experiência imersiva.</p></div></article>
+        <article class="portfolio-card"><div class="portfolio-art"><div class="chat-art"><i></i><i></i><i style="width:58%"></i></div></div><div class="portfolio-copy"><h3>Automação no WhatsApp</h3><p>Conversas estruturadas para responder dúvidas, recolher pedidos e encaminhar atendimentos.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES E DEPOIS -->
+  <section class="compare-section reveal" id="comparacao">
+    <div class="w">
+      <div class="head"><h2>Do atendimento tradicional a uma experiência conectada.</h2></div>
+      <p class="section-intro">Não se trata de substituir o atendimento humano, mas de retirar tarefas repetitivas e facilitar o acesso à informação.</p>
+      <div class="compare-grid">
+        <div class="compare-card"><h3>Sem integração</h3><ul><li>Informações espalhadas por menus e mensagens.</li><li>Perguntas repetidas respondidas manualmente.</li><li>O cliente precisa procurar links e contactos.</li><li>Pouca visibilidade sobre a jornada do cliente.</li></ul></div>
+        <div class="compare-card after"><h3>Com Petry’s Tech</h3><ul><li>Menu e informações acessíveis por QR Code/NFC.</li><li>Fluxos automáticos para dúvidas e pedidos.</li><li>Acesso rápido às avaliações e canais digitais.</li><li>Indicadores para acompanhar a utilização.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDICADORES, SEM PROMESSAS -->
+  <section class="metrics-section reveal" id="resultados">
+    <div class="w">
+      <div class="head"><h2>Resultados que vale a pena acompanhar.</h2></div>
+      <p class="section-intro">Cada negócio tem uma realidade diferente. Em vez de prometer números, acompanhamos indicadores que ajudam a perceber o que está a funcionar.</p>
+      <div class="metrics-grid">
+        <div class="metric-card"><strong>WhatsApp</strong><span>Tempo de primeira resposta, pedidos recebidos e contactos que avançam.</span></div>
+        <div class="metric-card"><strong>NFC e Google</strong><span>Leituras da placa, visitas ao link e evolução das avaliações ao longo do tempo.</span></div>
+        <div class="metric-card"><strong>Cardápio 3D</strong><span>Visualizações, interações com os pratos e pedidos originados no menu.</span></div>
+      </div>
+      <p class="metrics-note">Os indicadores dependem das ferramentas de medição disponíveis e da configuração de cada projeto. Não representam resultados já obtidos por clientes.</p>
+    </div>
+  </section>
 
   <!-- COMO FUNCIONA -->
   <section id="como-funciona" style="padding-top:60px" class="reveal">
@@ -1559,6 +1705,27 @@
   });
 })();
 
+
+
+/* Demonstrações interativas */
+(function(){
+  var switches=document.querySelectorAll('.demo-switch [data-demo]');
+  var views=document.querySelectorAll('.demo-view');
+  switches.forEach(function(btn){btn.addEventListener('click',function(){
+    switches.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    views.forEach(function(v){v.classList.remove('active')});
+    btn.classList.add('active');btn.setAttribute('aria-selected','true');
+    var panel=document.getElementById(btn.getAttribute('data-demo'));if(panel)panel.classList.add('active');
+  })});
+  var waBtn=document.getElementById('demo-wa-btn');
+  if(waBtn)waBtn.addEventListener('click',function(){var confirm=document.getElementById('demo-wa-confirm');var customer=document.getElementById('demo-wa-customer');var showing=!confirm.hidden;confirm.hidden=showing;customer.hidden=!showing;waBtn.textContent=showing?'Simular resposta':'Reiniciar conversa'});
+  var nfcBtn=document.getElementById('demo-nfc-btn');
+  if(nfcBtn)nfcBtn.addEventListener('click',function(){var title=document.getElementById('demo-nfc-title'),copy=document.getElementById('demo-nfc-text');var done=nfcBtn.dataset.done==='1';title.textContent=done?'Uma aproximação, um acesso.':'Destino aberto: avaliações Google';copy.textContent=done?'A placa pode abrir o menu, o Wi-Fi ou o perfil de avaliações do Google, conforme a configuração.':'O cliente chega ao formulário de avaliação. A decisão de avaliar e a nota atribuída são sempre livres.';nfcBtn.dataset.done=done?'0':'1';nfcBtn.textContent=done?'Simular leitura NFC':'Voltar à placa'});
+  var dishBtn=document.getElementById('demo-3d-btn'),dish=document.getElementById('demo-dish');
+  if(dishBtn&&dish)dishBtn.addEventListener('click',function(){dish.classList.toggle('is-turned');dishBtn.textContent=dish.classList.contains('is-turned')?'Voltar à posição inicial':'Interagir com o prato'});
+})();
+
 </script>
+<a class="floating-wa" href="https://wa.me/5522992837744" target="_blank" rel="noopener" aria-label="Falar com a Petry’s Tech pelo WhatsApp"><span>Fale connosco</span>✆</a>
 </body>
 </html>
